@@ -15,7 +15,7 @@ export function BusinessDetails({ arabic }: { arabic: boolean }) {
   const [legal, setLegal] = useState("");
   const [notice, setNotice] = useState<"next" | "later" | null>(null);
   const navigate = useNavigate();
-  const submit = (event: FormEvent<HTMLFormElement>) => { event.preventDefault(); navigate({ to: "/chart" }); };
+  const submit = (event: FormEvent<HTMLFormElement>) => { event.preventDefault(); navigate({ to: "/accountant" }); };
   return <section className="company-content business-content">
     <div className="company-title-row"><div className="welcome-symbol"><BriefcaseBusiness size={25} strokeWidth={1.6} /></div><button className="setup-later" onClick={() => setNotice("later")}>{t("I’ll set up later", "سأكمل الإعداد لاحقاً")}</button></div>
     <div className="section-label">{t("A LITTLE ABOUT YOU", "قليلاً عن أعمالك")}</div>

@@ -396,3 +396,11 @@ h1 { font-family: "Manrope", sans-serif; font-size: clamp(27px, 2.8vw, 38px); fo
   .accounts-table th:last-child, .account-type { display: none; }
   .chart-option-text strong { font-size: 13px; } .chart-lead, .chart-option-text span { font-size: 11px; }
 }
+
+/* Accountant step: two choices, and the invitation fields open under them. Six steps need room, so narrower screens show only the current label. */
+.accountant-choices { margin-top: 26px; }
+.accountant-choices .choice { cursor: pointer; transition: border-color .15s, background .15s; }
+.accountant-choices .choice:not(.selected):hover { border-color: var(--illustration); }
+.accountant-choices .choice strong { margin-bottom: 6px; }
+@media (max-width: 1400px) { .step:not(.active) p { display: none; } }
+@media (max-width: 480px) { .accountant-choices { grid-template-columns: 1fr; } }
