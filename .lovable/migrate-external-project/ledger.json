@@ -1,0 +1,5 @@
+[
+  {"capability":"code","source":"github:Haseeb-TNC/page-refresh","outcome":"migrate","status":"done","next_action":"none"},
+  {"capability":"schema, records, auth, storage, providers, endpoints, schedules, secrets","source":"none detected (presentation-only pages)","outcome":"absent","status":"verified","next_action":"none"},
+  {"capability":"verification","source":"build, tests, browser","outcome":"migrate","status":"verified","next_action":"none"}
+]

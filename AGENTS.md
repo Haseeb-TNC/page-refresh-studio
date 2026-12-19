@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+## App architecture
+- Use TanStack Start file routes and client-side React state for this presentation-only recreation; real onboarding writes require connecting the existing product flow.
+- Keep the onboarding visual system in src/styles.css with semantic color tokens.
