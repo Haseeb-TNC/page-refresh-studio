@@ -1,5 +1,5 @@
 import { useState, type DragEvent, type FormEvent } from "react";
-import { Link } from "@tanstack/react-router";
+import { Link, useNavigate } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, Check, FileSpreadsheet, Info, Landmark, Upload, X } from "lucide-react";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { acceptedChartFile } from "@/lib/chart-import";
@@ -11,6 +11,7 @@ export function ImportChartDetails({ arabic }: { arabic: boolean }) {
   const [dragging, setDragging] = useState(false);
   const [error, setError] = useState(false);
   const [notice, setNotice] = useState<"next" | "later" | null>(null);
+  const navigate = useNavigate();
   const ready = file !== "" || standard;
   const take = (name: string | undefined) => {
     if (!name) return;
@@ -18,7 +19,7 @@ export function ImportChartDetails({ arabic }: { arabic: boolean }) {
     setError(false); setFile(name); setStandard(false);
   };
   const drop = (event: DragEvent<HTMLLabelElement>) => { event.preventDefault(); setDragging(false); take(event.dataTransfer.files[0]?.name); };
-  const submit = (event: FormEvent<HTMLFormElement>) => { event.preventDefault(); if (ready) setNotice("next"); };
+  const submit = (event: FormEvent<HTMLFormElement>) => { event.preventDefault(); if (file) navigate({ to: "/review-chart" }); else if (ready) setNotice("next"); };
   return <section className="company-content chart-content">
     <div className="company-title-row"><div className="welcome-symbol"><Upload size={25} strokeWidth={1.6} /></div><button type="button" className="setup-later" onClick={() => setNotice("later")}>{t("I’ll set up later", "سأكمل الإعداد لاحقاً")}</button></div>
     <div className="section-label">{t("BRING YOUR BOOKS WITH YOU", "أحضر دفاترك معك")}</div>

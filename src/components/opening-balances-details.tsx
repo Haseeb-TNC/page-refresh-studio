@@ -146,7 +146,7 @@ export function OpeningBalancesDetails({ arabic }: { arabic: boolean }) {
       </div>}
 
       <div className="continue-row ob-actions-row">
-        <Link to="/import-chart" className="back-link"><ArrowLeft size={15} />{t("Back", "رجوع")}</Link>
+        <Link to="/review-chart" className="back-link"><ArrowLeft size={15} />{t("Back", "رجوع")}</Link>
         <div className="ob-actions">
           <button type="button" className="ob-skip" onClick={() => setNotice("skip")}>{t("Skip for now", "تخطَّ الآن")}</button>
           <button type="submit" className="continue-button" disabled={!blockers.ready} aria-describedby="opening-balances-hint"><Check size={16} />{t("Post opening balances and finish", "رحّل الأرصدة الافتتاحية وأنهِ الإعداد")}</button>

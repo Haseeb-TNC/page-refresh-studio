@@ -16,6 +16,7 @@ import { Route as ChartRouteImport } from './routes/chart'
 import { Route as CompanyRouteImport } from './routes/company'
 import { Route as ImportChartRouteImport } from './routes/import-chart'
 import { Route as OpeningBalancesRouteImport } from './routes/opening-balances'
+import { Route as ReviewChartRouteImport } from './routes/review-chart'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -52,6 +53,11 @@ const OpeningBalancesRoute = OpeningBalancesRouteImport.update({
   path: '/opening-balances',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ReviewChartRoute = ReviewChartRouteImport.update({
+  id: '/review-chart',
+  path: '/review-chart',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -61,6 +67,7 @@ export interface FileRoutesByFullPath {
   '/company': typeof CompanyRoute
   '/import-chart': typeof ImportChartRoute
   '/opening-balances': typeof OpeningBalancesRoute
+  '/review-chart': typeof ReviewChartRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -70,6 +77,7 @@ export interface FileRoutesByTo {
   '/company': typeof CompanyRoute
   '/import-chart': typeof ImportChartRoute
   '/opening-balances': typeof OpeningBalancesRoute
+  '/review-chart': typeof ReviewChartRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -80,6 +88,7 @@ export interface FileRoutesById {
   '/company': typeof CompanyRoute
   '/import-chart': typeof ImportChartRoute
   '/opening-balances': typeof OpeningBalancesRoute
+  '/review-chart': typeof ReviewChartRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -91,6 +100,7 @@ export interface FileRouteTypes {
     | '/company'
     | '/import-chart'
     | '/opening-balances'
+    | '/review-chart'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -100,6 +110,7 @@ export interface FileRouteTypes {
     | '/company'
     | '/import-chart'
     | '/opening-balances'
+    | '/review-chart'
   id:
     | '__root__'
     | '/'
@@ -109,6 +120,7 @@ export interface FileRouteTypes {
     | '/company'
     | '/import-chart'
     | '/opening-balances'
+    | '/review-chart'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -119,6 +131,7 @@ export interface RootRouteChildren {
   CompanyRoute: typeof CompanyRoute
   ImportChartRoute: typeof ImportChartRoute
   OpeningBalancesRoute: typeof OpeningBalancesRoute
+  ReviewChartRoute: typeof ReviewChartRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -172,6 +185,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof OpeningBalancesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/review-chart': {
+      id: '/review-chart'
+      path: '/review-chart'
+      fullPath: '/review-chart'
+      preLoaderRoute: typeof ReviewChartRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -183,6 +203,7 @@ const rootRouteChildren: RootRouteChildren = {
   CompanyRoute: CompanyRoute,
   ImportChartRoute: ImportChartRoute,
   OpeningBalancesRoute: OpeningBalancesRoute,
+  ReviewChartRoute: ReviewChartRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

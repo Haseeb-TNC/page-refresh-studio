@@ -4,3 +4,4 @@
 - [x] Redesign the accountant invitation step and place it between the business and chart steps.
 - [x] Redesign the chart import step as its own page (/import-chart) for companies moving from another system.
 - [x] Redesign the opening balances step (/opening-balances) shown after the chart review when migrating.
+- [x] Redesign the chart import review (/review-chart) so it fits the screen, with the account list scrolling inside its card.
