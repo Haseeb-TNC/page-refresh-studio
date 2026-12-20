@@ -2,3 +2,4 @@
 - [x] Bring the welcome, company and business setup pages over from the page-refresh repo.
 - [x] Redesign the chart of accounts step (core, industry, import) to match the setup pages.
 - [x] Redesign the accountant invitation step and place it between the business and chart steps.
+- [x] Redesign the chart import step as its own page (/import-chart) for companies moving from another system.

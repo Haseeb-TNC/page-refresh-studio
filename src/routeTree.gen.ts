@@ -14,6 +14,7 @@ import { Route as AccountantRouteImport } from './routes/accountant'
 import { Route as BusinessRouteImport } from './routes/business'
 import { Route as ChartRouteImport } from './routes/chart'
 import { Route as CompanyRouteImport } from './routes/company'
+import { Route as ImportChartRouteImport } from './routes/import-chart'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -40,6 +41,11 @@ const CompanyRoute = CompanyRouteImport.update({
   path: '/company',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ImportChartRoute = ImportChartRouteImport.update({
+  id: '/import-chart',
+  path: '/import-chart',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -47,6 +53,7 @@ export interface FileRoutesByFullPath {
   '/business': typeof BusinessRoute
   '/chart': typeof ChartRoute
   '/company': typeof CompanyRoute
+  '/import-chart': typeof ImportChartRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -54,6 +61,7 @@ export interface FileRoutesByTo {
   '/business': typeof BusinessRoute
   '/chart': typeof ChartRoute
   '/company': typeof CompanyRoute
+  '/import-chart': typeof ImportChartRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -62,13 +70,23 @@ export interface FileRoutesById {
   '/business': typeof BusinessRoute
   '/chart': typeof ChartRoute
   '/company': typeof CompanyRoute
+  '/import-chart': typeof ImportChartRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/accountant' | '/business' | '/chart' | '/company'
+  fullPaths:
+    '/' | '/accountant' | '/business' | '/chart' | '/company' | '/import-chart'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/accountant' | '/business' | '/chart' | '/company'
-  id: '__root__' | '/' | '/accountant' | '/business' | '/chart' | '/company'
+  to:
+    '/' | '/accountant' | '/business' | '/chart' | '/company' | '/import-chart'
+  id:
+    | '__root__'
+    | '/'
+    | '/accountant'
+    | '/business'
+    | '/chart'
+    | '/company'
+    | '/import-chart'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -77,6 +95,7 @@ export interface RootRouteChildren {
   BusinessRoute: typeof BusinessRoute
   ChartRoute: typeof ChartRoute
   CompanyRoute: typeof CompanyRoute
+  ImportChartRoute: typeof ImportChartRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -116,6 +135,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CompanyRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/import-chart': {
+      id: '/import-chart'
+      path: '/import-chart'
+      fullPath: '/import-chart'
+      preLoaderRoute: typeof ImportChartRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -125,6 +151,7 @@ const rootRouteChildren: RootRouteChildren = {
   BusinessRoute: BusinessRoute,
   ChartRoute: ChartRoute,
   CompanyRoute: CompanyRoute,
+  ImportChartRoute: ImportChartRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
