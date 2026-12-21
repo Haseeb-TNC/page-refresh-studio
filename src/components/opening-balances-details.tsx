@@ -1,5 +1,5 @@
 import { useState, type DragEvent, type FormEvent } from "react";
-import { Link } from "@tanstack/react-router";
+import { Link, useNavigate } from "@tanstack/react-router";
 import { ArrowLeft, Check, ChevronLeft, ChevronRight, ChevronsUpDown, CircleAlert, CircleCheck, FileSpreadsheet, Info, Pencil, RefreshCw, Scale, Search, Upload, X } from "lucide-react";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
@@ -28,6 +28,7 @@ function AccountPicker({ arabic, label, startOpen = false, onPick, onClose }: { 
 
 export function OpeningBalancesDetails({ arabic }: { arabic: boolean }) {
   const t = (en: string, ar: string) => arabic ? ar : en;
+  const navigate = useNavigate();
   const [file, setFile] = useState("");
   const [date, setDate] = useState("");
   const [rows, setRows] = useState<readonly BalanceRow[]>([]);
@@ -57,7 +58,7 @@ export function OpeningBalancesDetails({ arabic }: { arabic: boolean }) {
   const drop = (event: DragEvent<HTMLLabelElement>) => { event.preventDefault(); setDragging(false); take(event.dataTransfer.files[0]?.name); };
   const match = (code: string, account: string) => { setRows(rows.map(row => row.code === code ? { ...row, match: account } : row)); setEditing(null); };
   const choose = (next: Filter) => { setFilter(next); setPage(1); };
-  const submit = (event: FormEvent<HTMLFormElement>) => { event.preventDefault(); if (blockers.ready) setNotice("post"); };
+  const submit = (event: FormEvent<HTMLFormElement>) => { event.preventDefault(); if (blockers.ready) navigate({ to: "/customers-suppliers" }); };
 
   const todo = [
     blockers.unmatched > 0 ? t(blockers.unmatched === 1 ? "match 1 account" : `match ${blockers.unmatched} accounts`, blockers.unmatched === 1 ? "طابق حساباً واحداً" : `طابق ${blockers.unmatched} حسابات`) : "",
@@ -65,8 +66,8 @@ export function OpeningBalancesDetails({ arabic }: { arabic: boolean }) {
     blockers.unbalanced ? t("make debits equal credits", "اجعل المدين مساوياً للدائن") : "",
   ].filter(Boolean);
   const hint = !file ? t("Upload your trial balance to post it, or skip this for now.", "ارفع ميزان المراجعة لترحيله، أو تخطَّ هذه الخطوة الآن.")
-    : blockers.ready ? t("Everything is matched and balanced. You’re ready to finish.", "كل شيء مطابق ومتوازن. أنت جاهز للإنهاء.")
-    : t(`To finish, ${todo.join(" and ")}.`, `للإنهاء، ${todo.join(" و")}.`);
+    : blockers.ready ? t("Everything is matched and balanced. You’re ready to continue.", "كل شيء مطابق ومتوازن. أنت جاهز للمتابعة.")
+    : t(`To continue, ${todo.join(" and ")}.`, `للمتابعة، ${todo.join(" و")}.`);
 
   const filters: [Filter, string, number][] = [["all", t("All", "الكل"), rows.length], ["review", t("Needs review", "تحتاج مراجعة"), blockers.unmatched], ["matched", t("Matched", "مطابقة"), matchedCount]];
 
@@ -149,7 +150,7 @@ export function OpeningBalancesDetails({ arabic }: { arabic: boolean }) {
         <Link to="/review-chart" className="back-link"><ArrowLeft size={15} />{t("Back", "رجوع")}</Link>
         <div className="ob-actions">
           <button type="button" className="ob-skip" onClick={() => setNotice("skip")}>{t("Skip for now", "تخطَّ الآن")}</button>
-          <button type="submit" className="continue-button" disabled={!blockers.ready} aria-describedby="opening-balances-hint"><Check size={16} />{t("Post opening balances and finish", "رحّل الأرصدة الافتتاحية وأنهِ الإعداد")}</button>
+          <button type="submit" className="continue-button" disabled={!blockers.ready} aria-describedby="opening-balances-hint"><Check size={16} />{t("Post opening balances and continue", "رحّل الأرصدة الافتتاحية وتابع")}</button>
         </div>
       </div>
       <p className={blockers.ready ? "design-preview-note ob-hint ready" : "design-preview-note ob-hint"} id="opening-balances-hint" role="status">{hint}</p>
