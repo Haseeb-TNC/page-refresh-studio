@@ -610,3 +610,76 @@ button.ob-stat.review:hover { border-color: var(--destructive); }
   .rc-hint { grid-column: 1 / -1; grid-row: 1; justify-content: flex-start; text-align: start; }
   .rc-actions .continue-button { justify-self: end; }
 }
+
+/* Customers, suppliers and stock behind the opening balances: one card, three tabs, the list scrolls inside. */
+.items-page .setup-main { max-width: 900px; }
+.cs-tabs button svg { color: var(--primary); }
+.cs-tabs button svg.cs-bad { color: var(--destructive); }
+.cs-target { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 8px 14px; padding: 12px 14px; border-bottom: 1px solid var(--border); flex-shrink: 0; }
+.cs-target small { display: block; font-size: 10px; color: var(--muted-foreground); margin-bottom: 2px; }
+.cs-target strong { font-family: "Manrope", sans-serif; font-size: 16px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.cs-target strong em { font-style: normal; font-family: inherit; font-size: 11.5px; font-weight: 500; color: var(--muted-foreground); }
+.cs-target-state { display: inline-flex; align-items: center; gap: 6px; margin: 0; font-size: 11px; font-weight: 600; color: var(--muted-foreground); font-variant-numeric: tabular-nums; }
+.cs-target.under .cs-target-state { color: var(--amber); }
+.cs-target.match .cs-target-state { color: var(--primary); }
+.cs-target.over .cs-target-state { color: var(--destructive); }
+.cs-bar { grid-column: 1 / -1; height: 5px; border-radius: 999px; background: var(--muted); overflow: hidden; }
+.cs-bar span { display: block; height: 100%; border-radius: inherit; background: var(--primary); transition: width .25s; }
+.cs-target.over .cs-bar span { background: var(--destructive); }
+.cs-empty { display: grid; align-content: start; gap: 12px; padding: 16px; }
+.cs-empty .import-drop { margin-top: 0; padding: 30px 18px; }
+.cs-empty-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; font-size: 11px; color: var(--muted-foreground); }
+.cs-template { display: inline-flex; align-items: center; gap: 6px; margin-inline-start: auto; font-size: 11px; font-weight: 600; color: var(--primary); text-decoration: none; white-space: nowrap; }
+.cs-template:hover { text-decoration: underline; }
+.cs-help { margin: 0; font-size: 10.5px; line-height: 1.6; color: var(--muted-foreground); }
+.cs-file-error { margin: 0; font-size: 11px; }
+.cs-tools + .cs-file-error { padding: 8px 14px; border-bottom: 1px solid var(--border); }
+.cs-tools { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 10px; padding: 9px 12px; border-bottom: 1px solid var(--border); flex-shrink: 0; font-size: 11px; color: var(--muted-foreground); }
+.cs-source { display: inline-flex; align-items: center; gap: 7px; min-width: 0; margin-inline-end: auto; }
+.cs-source svg { color: var(--primary); flex-shrink: 0; }
+.cs-source strong { color: var(--foreground); font-weight: 600; overflow-wrap: anywhere; }
+.cs-source span { white-space: nowrap; }
+.cs-tools .cs-template { margin-inline-start: 0; }
+.cs-table thead th { position: sticky; top: 0; z-index: 1; background: var(--card); box-shadow: 0 1px 0 var(--border); white-space: nowrap; }
+.cs-table th, .cs-table td { padding-inline: 12px; }
+.cs-table td { padding-block: 9px; vertical-align: middle; }
+.cs-table tbody tr:last-child td { border-bottom: none; }
+.cs-table th.cs-num, .cs-table td.cs-num { text-align: end; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.cs-table td.cs-amount { font-weight: 600; }
+.cs-table td.cs-muted { color: var(--muted-foreground); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.cs-table th:last-child { width: 72px; }
+.cs-nodate { color: var(--amber); }
+.cs-table tr.rc-review, .cs-table tbody tr.rc-review:hover { background: var(--soft-red); }
+.cs-add { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px; padding: 10px 12px; border-top: 1px solid var(--border); background: var(--background); flex-shrink: 0; }
+.cs-field { flex: 1 1 96px; min-width: 0; }
+.cs-field.cs-name { flex: 2 1 170px; }
+.cs-field label { display: block; font-size: 9.5px; font-weight: 600; color: var(--muted-foreground); margin-bottom: 4px; white-space: nowrap; }
+.cs-add .company-input { height: 36px; padding-block: 0; font-size: 11.5px; }
+.cs-add .rc-add { height: 36px; }
+.cs-add-error { flex-basis: 100%; margin: 0; font-size: 11px; color: var(--destructive); }
+.cs-foot strong { font-size: 12px; color: var(--foreground); font-variant-numeric: tabular-nums; }
+.cs-quiet { color: var(--muted-foreground); }
+.cs-edit-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 12px; }
+.cs-edit-fields .cs-name { grid-column: 1 / -1; }
+.cs-edit-fields .cs-field label { font-size: 11px; color: var(--foreground); margin-bottom: 8px; }
+.cs-dl { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 9px 16px; margin: 0; padding: 13px 15px; border: 1px solid var(--border); border-radius: 10px; font-size: 12px; }
+.cs-dl dt { color: var(--muted-foreground); }
+.cs-dl dd { margin: 0; text-align: end; font-weight: 600; font-variant-numeric: tabular-nums; }
+.cs-dl dd:last-child { color: var(--destructive); }
+@media (max-width: 760px) {
+  .cs-target { grid-template-columns: 1fr; }
+  .cs-table thead { display: none; }
+  .cs-table, .cs-table tbody { display: block; }
+  .cs-table tr { display: grid; grid-template-columns: 1fr 1fr auto; gap: 8px 10px; padding: 12px; border-bottom: 1px solid var(--border); align-items: center; }
+  .cs-table td { padding: 0; border: none; }
+  .cs-table td.rc-name { grid-column: 1 / 3; }
+  .cs-table td.rc-row-actions { grid-column: 3; grid-row: 1; }
+  .cs-table td.cs-num { text-align: start; }
+  .cs-table td[data-label]::before { content: attr(data-label); display: block; font-size: 9px; font-weight: 500; letter-spacing: 1px; text-transform: uppercase; color: var(--muted-foreground); }
+  .cs-table .rc-row-actions button { width: 36px; height: 36px; }
+  .cs-field { flex-basis: 40%; }
+  .cs-field.cs-name { flex-basis: 100%; }
+  .cs-add .company-input, .cs-add .rc-add { height: 44px; font-size: 13px; }
+  .cs-add .rc-add { flex: 1 1 100%; justify-content: center; width: auto; }
+  .cs-edit-fields { grid-template-columns: 1fr; }
+}
